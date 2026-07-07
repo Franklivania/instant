@@ -25,8 +25,16 @@ serve({
       pathname = '/index.html';
     }
     
-    const filePath = join(process.cwd(), 'dist', pathname);
+    let filePath = join(process.cwd(), 'dist', pathname);
     
+    if (!existsSync(filePath)) {
+      // Fallback to public directory for static assets not compiled
+      const publicFilePath = join(process.cwd(), 'public', pathname);
+      if (existsSync(publicFilePath)) {
+        filePath = publicFilePath;
+      }
+    }
+
     if (existsSync(filePath)) {
       const ext = extname(filePath);
       const content = readFileSync(filePath);

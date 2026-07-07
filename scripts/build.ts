@@ -64,9 +64,12 @@ async function build() {
   if (!existsSync(cssDir)) mkdirSync(cssDir, { recursive: true });
   writeFileSync(join(cssDir, 'styles.min.css'), cssResult.css);
   
-  // 2. Copy Fonts and JS
+  // 2. Copy Public Assets and JS
   console.log('Copying assets...');
-  cpSync(join(process.cwd(), 'src', 'fonts'), join(distDir, 'fonts'), { recursive: true });
+  const publicDir = join(process.cwd(), 'public');
+  if (existsSync(publicDir)) {
+    cpSync(publicDir, distDir, { recursive: true });
+  }
   
   const jsDir = join(distDir, 'js');
   if (!existsSync(jsDir)) mkdirSync(jsDir, { recursive: true });

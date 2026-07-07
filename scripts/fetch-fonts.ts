@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
 async function fetchFonts() {
@@ -13,7 +13,10 @@ async function fetchFonts() {
      return;
   }
   
-  const fontsDir = join(process.cwd(), 'src', 'fonts');
+  const fontsDir = join(process.cwd(), 'public', 'fonts');
+  if (!existsSync(fontsDir)) {
+    mkdirSync(fontsDir, { recursive: true });
+  }
   
   // Extract all URL links in the css
   const urlRegex = /url\((['"]?)(\/\/[^'")]+\.(woff2|woff))\1\)/g;
