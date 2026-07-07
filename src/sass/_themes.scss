@@ -1,0 +1,16 @@
+// Themes (CSS Variables)
+@use 'variables' as *;
+
+:root {
+  --bg-color: #{$color-light-bg};
+  --text-color: #{$color-light-text};
+  --accent-color: #{$color-light-accent};
+  --border-color: #{$color-light-border};
+}
+
+html[data-theme='dark'] {
+  --bg-color: #{$color-dark-bg};
+  --text-color: #{$color-dark-text};
+  --accent-color: #{$color-dark-accent};
+  --border-color: #{$color-dark-border};
+}

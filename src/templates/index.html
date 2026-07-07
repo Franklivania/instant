@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Portfolio | Modern Editorial Showcase</title>
+  <meta name="description" content="A simple, premium portfolio showcase built with Sanity and GSAP. Highlighting creative projects and detailed insights.">
+  <meta name="keywords" content="portfolio, creative, developer, designer, projects, showcase">
+  <meta name="author" content="Instant">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://your-cloudflare-pages.dev/">
+  <meta property="og:title" content="Portfolio | Modern Editorial Showcase">
+  <meta property="og:description" content="A simple, premium portfolio showcase built with Sanity and GSAP. Highlighting creative projects and detailed insights.">
+  <meta property="og:image" content="https://your-cloudflare-pages.dev/og-image.jpg">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://your-cloudflare-pages.dev/">
+  <meta property="twitter:title" content="Portfolio | Modern Editorial Showcase">
+  <meta property="twitter:description" content="A simple, premium portfolio showcase built with Sanity and GSAP. Highlighting creative projects and detailed insights.">
+  <meta property="twitter:image" content="https://your-cloudflare-pages.dev/og-image.jpg">
+
+  <!-- JSON-LD Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "url": "https://your-cloudflare-pages.dev/",
+    "jobTitle": "Creative Developer",
+    "description": "A simple, premium portfolio showcase built with Sanity and GSAP."
+  }
+  </script>
+
+  <!-- Preconnect and Styles -->
+  <link rel="stylesheet" href="./css/styles.min.css">
+  
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__logo">Instant</div>
+      <nav class="header__nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+      </nav>
+      <div class="header__actions">
+        <button id="theme-toggle" class="header__theme-toggle" aria-label="Toggle Dark Mode">
+          <!-- Hugeicons: moon / sun depending on theme, using a generic contrast icon here for simplicity -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section hero">
+      <div class="container hero-content">
+        <h1>Crafting modern<br>editorial experiences.</h1>
+        <p>I am a creative developer focusing on interactive design, performance, and simplicity. Explore my latest projects below.</p>
+      </div>
+    </section>
+    
+    <section id="projects" class="section projects">
+      <div class="container">
+        <h2>Selected Projects</h2>
+        
+        <!-- Sanity Data Injection Point -->
+        <!-- {{PROJECTS}} -->
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Instant Showcase. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

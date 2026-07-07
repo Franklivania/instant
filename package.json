@@ -1,0 +1,16 @@
+{
+  "name": "instant-portfolio",
+  "version": "1.0.0",
+  "description": "Simple portfolio showcase with Sanity, SCSS, and GSAP",
+  "scripts": {
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun run scripts/build.ts"
+  },
+  "dependencies": {
+    "@sanity/client": "^6.15.0"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "sass": "^1.77.0"
+  }
+}

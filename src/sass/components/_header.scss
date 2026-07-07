@@ -1,0 +1,49 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.header {
+  padding: $spacing-md 0;
+  border-bottom: 1px solid var(--border-color);
+  
+  &__inner {
+    @include flex-between;
+  }
+  
+  &__logo {
+    font-family: $font-title;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  &__nav {
+    display: flex;
+    gap: $spacing-md;
+    
+    a {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+  }
+  
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+  
+  &__theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+}

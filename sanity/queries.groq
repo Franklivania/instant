@@ -1,0 +1,35 @@
+// All projects, respecting your manual drag order within each group
+*[_type == "project"] | order(group asc, orderRank asc) {
+  title,
+  "slug": slug.current,
+  summary,
+  contribution,
+  resolvedIssues,
+  "role": role->label,
+  "category": category->name,
+  "ecosystem": ecosystem[]->name,
+  group,
+  techStack,
+  links,
+  featured,
+  verificationSource
+}
+
+// Just the featured rail, for a homepage strip
+*[_type == "project" && featured == true] | order(orderRank asc) {
+  title,
+  "slug": slug.current,
+  summary,
+  "category": category->name,
+  links
+}
+
+// One group at a time, e.g. for a tabbed portfolio view
+*[_type == "project" && group == "open-source"] | order(orderRank asc) {
+  title,
+  summary,
+  contribution,
+  resolvedIssues,
+  "ecosystem": ecosystem[]->name,
+  links
+}

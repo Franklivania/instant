@@ -1,0 +1,12 @@
+@use '../variables' as *;
+
+.footer {
+  padding: $spacing-lg 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  
+  p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+}
