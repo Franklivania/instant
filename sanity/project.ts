@@ -91,7 +91,7 @@ export default defineType({
       fields: [
         { name: 'repo', type: 'url', title: 'Repository' },
         { name: 'live', type: 'url', title: 'Live URL' },
-        { name: 'demo', type: 'url', title: 'Demo video/image' },
+        { name: 'demo', type: 'url', title: 'Demo video/image URL' },
       ],
     }),
 

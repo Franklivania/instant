@@ -4,8 +4,6 @@ import { join } from 'path';
 import * as sass from 'sass';
 
 // Initialize Sanity Client
-// We assume there's a projectId and dataset configured. For now we use the placeholder from sanity.config.ts
-// In a real environment, you'd pull from process.env
 const client = createClient({
   projectId: process.env.SANITY_PROJECT_ID || 'your-project-id',
   dataset: process.env.SANITY_DATASET || 'production',
@@ -22,6 +20,30 @@ const GROQ_QUERY = `
     links
   }
 `;
+
+function parseMediaUrl(url: string): string {
+  if (!url) return '';
+  
+  // Normalize YouTube URLs to embed
+  const ytMatch = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+  if (ytMatch && ytMatch[1]) {
+    return `<iframe class="project-card__video" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&loop=1&playlist=${ytMatch[1]}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  }
+
+  // Normalize Vimeo URLs to embed
+  const vimeoMatch = url.match(/(?:vimeo\.com\/)(\d+)/i);
+  if (vimeoMatch && vimeoMatch[1]) {
+    return `<iframe class="project-card__video" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&loop=1&muted=1&background=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  }
+
+  // Video extensions
+  if (url.match(/\.(mp4|webm|ogg)$/i)) {
+    return `<video src="${url}" autoplay loop muted playsinline class="project-card__video"></video>`;
+  }
+
+  // Assume image otherwise
+  return `<img src="${url}" alt="Project Media" class="project-card__image" loading="lazy" />`;
+}
 
 async function build() {
   console.log('Starting build...');
@@ -57,10 +79,10 @@ async function build() {
     if (client.config().projectId !== 'your-project-id') {
       projects = await client.fetch(GROQ_QUERY);
     } else {
-      console.warn('Using mock data since SANITY_PROJECT_ID is YOUR_PROJECT_ID');
+      console.warn('Using mock data since SANITY_PROJECT_ID is your-project-id');
       projects = [
-        { title: 'Project 1', slug: 'project-1', summary: 'A great project.', category: 'Web', links: [] },
-        { title: 'Project 2', slug: 'project-2', summary: 'Another one.', category: 'App', links: [] }
+        { title: 'Project 1', slug: 'project-1', summary: 'A great project.', category: 'Web', links: { demo: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' } },
+        { title: 'Project 2', slug: 'project-2', summary: 'Another one.', category: 'App', links: { demo: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' } }
       ];
     }
   } catch(e) {
@@ -72,13 +94,33 @@ async function build() {
   if (projects.length > 0) {
     projectsHtml = `<div class="projects-grid">`;
     projects.forEach(p => {
+      let mediaHtml = '';
+      if (p.links && p.links.demo) {
+        const mediaElement = parseMediaUrl(p.links.demo);
+        if (mediaElement) {
+          mediaHtml = `<div class="project-card__media">${mediaElement}</div>`;
+        }
+      }
+
+      // Filter out demo from links so it doesn't show in the 'Visit' button area (optional, but cleaner)
+      let externalLinksHtml = '';
+      if (p.links) {
+        const externalLinks = Object.entries(p.links)
+          .filter(([key, val]) => val && key !== 'demo' && key !== '_type')
+          .map(([key, val]) => `<a href="${val}" target="_blank" rel="noopener noreferrer">${key === 'repo' ? 'Repository' : 'Live URL'} <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a>`);
+        externalLinksHtml = externalLinks.join('');
+      }
+
       projectsHtml += `
         <article class="project-card">
-          <div class="project-card__category">${p.category || 'Category'}</div>
-          <h3 class="project-card__title">${p.title}</h3>
-          <p class="project-card__summary">${p.summary || ''}</p>
-          <div class="project-card__links">
-            ${p.links ? p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label || 'Visit'} <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></svg></a>`).join('') : ''}
+          ${mediaHtml}
+          <div class="project-card__content">
+            <div class="project-card__category">${p.category || 'Category'}</div>
+            <h3 class="project-card__title">${p.title}</h3>
+            <p class="project-card__summary">${p.summary || ''}</p>
+            <div class="project-card__links">
+              ${externalLinksHtml}
+            </div>
           </div>
         </article>
       `;
@@ -92,7 +134,6 @@ async function build() {
   console.log('Generating HTML...');
   let htmlTemplate = readFileSync(join(process.cwd(), 'src', 'templates', 'index.html'), 'utf-8');
   
-  // Basic string replacement
   htmlTemplate = htmlTemplate.replace('<!-- {{PROJECTS}} -->', projectsHtml);
   
   writeFileSync(join(distDir, 'index.html'), htmlTemplate);
